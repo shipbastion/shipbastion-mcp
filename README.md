@@ -31,9 +31,9 @@ Ask your AI coding agent *"audit my landing page before launch"* or *"how visibl
 ### Claude Code
 
 ```bash
-claude mcp add shipbastion -- npx -y shipbastion-mcp
+claude mcp add shipbastion -- npx -y github:zColdWater/shipbastion-mcp
 # add it to every project:
-claude mcp add --scope user shipbastion -- npx -y shipbastion-mcp
+claude mcp add --scope user shipbastion -- npx -y github:zColdWater/shipbastion-mcp
 ```
 
 ### Cursor
@@ -47,7 +47,7 @@ Or add this to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project)
   "mcpServers": {
     "shipbastion": {
       "command": "npx",
-      "args": ["-y", "shipbastion-mcp"]
+      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
     }
   }
 }
@@ -62,7 +62,7 @@ Open **Settings → Developer → Edit Config** (`claude_desktop_config.json`), 
   "mcpServers": {
     "shipbastion": {
       "command": "npx",
-      "args": ["-y", "shipbastion-mcp"]
+      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
     }
   }
 }
@@ -77,7 +77,7 @@ Add this to `~/.codeium/windsurf/mcp_config.json`, or use **Windsurf Settings �
   "mcpServers": {
     "shipbastion": {
       "command": "npx",
-      "args": ["-y", "shipbastion-mcp"]
+      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
     }
   }
 }
@@ -90,7 +90,7 @@ In the Agent panel open **⋯ → MCP Servers → Manage MCP Servers → View ra
 ### VS Code (Copilot agent mode)
 
 ```bash
-code --add-mcp '{"name":"shipbastion","command":"npx","args":["-y","shipbastion-mcp"]}'
+code --add-mcp '{"name":"shipbastion","command":"npx","args":["-y","github:zColdWater/shipbastion-mcp"]}'
 ```
 
 ## Prompts to try
@@ -154,7 +154,7 @@ CiteReady Supabase (database)  Grade B  82/100
 
 ```bash
 # .git/hooks/pre-push
-npx -y shipbastion-mcp scan https://staging.myapp.com --fail-under 80 || {
+npx -y github:zColdWater/shipbastion-mcp scan https://staging.myapp.com --fail-under 80 || {
   echo "Security gate failed. Fix the findings above before pushing."; exit 1; }
 ```
 
