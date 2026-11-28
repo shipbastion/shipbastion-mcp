@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.DS_Store
+.env
+.env.*
+coverage/
+*.tgz
+.npmrc
+
+# internal (not published)
+BRIEF.md
+BUILD_REPORT.md
+build_run.log

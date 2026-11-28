@@ -1,0 +1,57 @@
+{
+  "name": "shipbastion-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server + CLI: pre-launch security scans, AI search (GEO) visibility, security headers & llms.txt for Cursor, Claude Code, Windsurf.",
+  "mcpName": "io.github.zColdWater/shipbastion-mcp",
+  "type": "module",
+  "bin": {
+    "shipbastion-mcp": "bin/shipbastion-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/mcp-server.mjs",
+    "./api-client": "./src/api-client.mjs",
+    "./generators": "./src/generators.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "start": "node bin/shipbastion-mcp.mjs",
+    "test": "node --test test/e2e.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "cursor",
+    "claude",
+    "claude-code",
+    "windsurf",
+    "security",
+    "security-headers",
+    "vibe-coding",
+    "pre-launch",
+    "geo",
+    "llms-txt",
+    "ai-search",
+    "shipbastion",
+    "vibeshield"
+  ],
+  "homepage": "https://shipbastion.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zColdWater/shipbastion-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zColdWater/shipbastion-mcp/issues"
+  },
+  "author": "ShipBastion (https://shipbastion.com)",
+  "license": "MIT"
+}

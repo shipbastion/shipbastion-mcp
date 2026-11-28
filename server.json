@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zColdWater/shipbastion-mcp",
+  "title": "ShipBastion",
+  "description": "Pre-launch security scans, AI search (GEO) visibility audits, security headers and llms.txt.",
+  "version": "1.0.0",
+  "websiteUrl": "https://shipbastion.com",
+  "repository": {
+    "url": "https://github.com/zColdWater/shipbastion-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "shipbastion-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SHIPBASTION_TIMEOUT_MS",
+          "description": "HTTP timeout for live ShipBastion API calls in milliseconds (default 45000)",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "number"
+        },
+        {
+          "name": "SHIPBASTION_OFFLINE",
+          "description": "Set to true to skip the live scan API and always use the local passive check",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "boolean"
+        }
+      ]
+    }
+  ]
+}

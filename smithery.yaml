@@ -1,0 +1,27 @@
+# Smithery configuration — https://smithery.ai/docs/build/project-config/smithery-yaml
+# Local stdio server launched via npx; no API keys required.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      timeoutMs:
+        type: number
+        default: 45000
+        description: HTTP timeout for live ShipBastion API calls (ms).
+      offline:
+        type: boolean
+        default: false
+        description: Skip the live scan API and always use the local passive check.
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'shipbastion-mcp'],
+      env: {
+        SHIPBASTION_TIMEOUT_MS: String(config.timeoutMs ?? 45000),
+        SHIPBASTION_OFFLINE: config.offline ? '1' : ''
+      }
+    })
+  exampleConfig:
+    timeoutMs: 45000
+    offline: false
