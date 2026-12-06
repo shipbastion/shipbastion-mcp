@@ -1,6 +1,7 @@
 # shipbastion-mcp
 
-**4-pillar pre-launch Security, Email DNS (SPF/DKIM/DMARC), AI Search (GEO / `/llms.txt`), and Brand audit MCP server & CLI for Cursor, Claude Code, Claude Desktop, Windsurf, VS Code, and Antigravity.**
+> **ShipBastion — Passive pre-launch security, Supabase RLS, DMARC & AI search (`llms.txt`) audit for indie SaaS & AI-built apps.**  
+> Official MCP server & CLI for Cursor, Claude Code, Claude Desktop, Windsurf, VS Code, and Antigravity · Native **8-language support**: `EN · FR · ES · PT · 日本語 · 한국어 · 繁體中文 · 简体中文`
 
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-api.shipbastion.com%2Fmcp-7c3aed?logo=modelcontextprotocol&logoColor=white)](https://api.shipbastion.com/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -99,7 +100,7 @@ If you also want the offline `generate_security_headers` and `generate_llms_txt`
 
 ### Cursor (Local Stdio One-Click)
 
-[![Install Local Stdio in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=shipbastion-local&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1Yjp6Q29sZFdhdGVyL3NoaXBiYXN0aW9uLW1jcCJdfQ==)
+[![Install Local Stdio in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=shipbastion-local&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1YjpzaGlwYmFzdGlvbi9zaGlwYmFzdGlvbi1tY3AiXX0=)
 
 ### Claude Code (Local Stdio)
 
@@ -194,12 +195,22 @@ For automated PR gates and GitHub Job Summaries in 5 lines of YAML, use the offi
 | `SHIPBASTION_OFFLINE` | unset | Set `true` to always run the local passive scan |
 | `NO_COLOR` | unset | Disable colored CLI output |
 
-## Ecosystem & Reference Guides
+## Ecosystem, 7 Free Tools & Benchmark
 
-- **Free Web Scanner:** [https://shipbastion.com](https://shipbastion.com)
-- **Official GitHub Action:** [shipbastion/shipbastion-action](https://github.com/shipbastion/shipbastion-action)
-- **2026 Security, Email DNS & GEO Engineering Guides:** [zColdWater/launch-audit-reports](https://github.com/zColdWater/launch-audit-reports) ([Live Hub](https://zcoldwater.github.io/launch-audit-reports/))
-- **60-Second Video Walkthrough:** [https://youtube.com/shorts/E04E_xEnZP0](https://youtube.com/shorts/E04E_xEnZP0)
+- **Full Launch Audit (Free, Zero Signup · 8 Languages: `EN · FR · ES · PT · 日本語 · 한국어 · 繁體中文 · 简体中文`):** [https://shipbastion.com](https://shipbastion.com)
+- **2026 100-App Pre-Launch Security, DMARC & AI Search Benchmark (`N = 100`):** [https://shipbastion.com/benchmarks/100-indie-apps](https://shipbastion.com/benchmarks/100-indie-apps)
+- **Official GitHub Action CI Gate:** [shipbastion/shipbastion-action](https://github.com/shipbastion/shipbastion-action)
+- **Open-Source Pre-Launch Checklist, Cursor Rules & Hardened Templates (MIT):** [shipbastion/vibe-coded-launch-checklist](https://github.com/shipbastion/vibe-coded-launch-checklist) ([Interactive Guide](https://shipbastion.github.io/vibe-coded-launch-checklist/))
+- **YouTube Walkthroughs ([@ShipBastion](https://www.youtube.com/@ShipBastion)):** [60s Demo](https://youtube.com/shorts/E04E_xEnZP0) · [Cursor/Lovable API Key & RLS Fixes](https://www.youtube.com/watch?v=_JVPpd24szI) · [3-Min DMARC/SPF/DKIM Fix](https://www.youtube.com/watch?v=6ALu1-PxCC8) · [Write `/llms.txt` & Unblock AI Crawlers](https://www.youtube.com/watch?v=R2EB_D9RQXY)
+
+### 7 Free Zero-Signup Developer Tools
+- [Supabase RLS Checker](https://shipbastion.com/tools/supabase-rls-checker) — Passive `anon` key & exposed PostgREST table audit
+- [SourceMap & JS Leak Checker](https://shipbastion.com/tools/sourcemap-checker) — Detect public `.js.map` files & client bundle secrets
+- [HTTP Security Headers Checker](https://shipbastion.com/tools/headers) — Grade HSTS, CSP AST, XFO, XCTO, Referrer-Policy & TLS 443
+- [AI Crawler & `/llms.txt` Checker](https://shipbastion.com/tools/ai-crawler-check) — Validate `/llms.txt` (catches SPA soft-404s) & AI search bots
+- [SPF 10-Lookup Flattener](https://shipbastion.com/tools/spf-flattener) — Solve RFC 7208 `PermError` limits with clean CIDR records
+- [DMARC RUA XML Report Analyzer](https://shipbastion.com/tools/dmarc-analyzer) — Pass rates, failing IPs & safe `p=reject` upgrade plan
+- [Email Header Analyzer](https://shipbastion.com/tools/header-analyzer) — Trace SMTP hops, SPF/DKIM/DMARC alignment & DNSBLs
 
 ## Privacy & Safety
 
