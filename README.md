@@ -1,194 +1,217 @@
 # shipbastion-mcp
 
-**Pre-launch security scans and AI-search visibility checks inside Cursor, Claude Code, Claude Desktop, Windsurf and Antigravity. Also works as a CLI.**
+**4-pillar pre-launch Security, Email DNS (SPF/DKIM/DMARC), AI Search (GEO / `/llms.txt`), and Brand audit MCP server & CLI for Cursor, Claude Code, Claude Desktop, Windsurf, VS Code, and Antigravity.**
 
-[![npm](https://img.shields.io/npm/v/shipbastion-mcp?color=cb3837&logo=npm)](https://www.npmjs.com/package/shipbastion-mcp)
+[![Remote MCP](https://img.shields.io/badge/Remote_MCP-api.shipbastion.com%2Fmcp-7c3aed?logo=modelcontextprotocol&logoColor=white)](https://api.shipbastion.com/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 [![MCP](https://img.shields.io/badge/MCP-2024--11--05%20→%202025--11--25-7c3aed)](https://modelcontextprotocol.io)
-[![Verified by ShipBastion](https://shipbastion.com/badge/trust/shipbastion.com.svg)](https://shipbastion.com/trust/shipbastion.com)
+[![ShipBastion Security Score](https://shipbastion.com/api/badge.svg?url=shipbastion.com)](https://shipbastion.com/?scan=shipbastion.com)
+[![Watch 60s Demo](https://img.shields.io/badge/YouTube_Short-60s_Demo-ef4444?logo=youtube&logoColor=white)](https://youtube.com/shorts/E04E_xEnZP0)
 
-Ask your AI coding agent *"audit my landing page before launch"* or *"how visible is my brand in ChatGPT?"* and get a graded report with a fix list, without leaving the editor.
+Ask your AI coding agent *"audit my landing page before launch"*, *"check if my Supabase RLS or JS bundles leak secrets"*, or *"is my domain DMARC & `/llms.txt` ready?"* and get a graded report with copy-paste fixes without leaving your editor.
 
-- **Zero dependencies.** One `npx` command, Node 18+, nothing to compile.
-- **No API key.** It calls the public [ShipBastion](https://shipbastion.com) and [CiteReady](https://cite.shipbastion.com) endpoints.
-- **Read-only.** It never changes your site, and it refuses to scan private or localhost addresses.
-- **Keeps working when rate-limited.** If the scan API returns 429 or is down, it runs a lighter local check instead (headers, TLS, DNS, and leaked keys or source maps in the assets your page links to).
+> 🎬 **Watch the 60-second live demo:** [ShipBastion Pre-Launch Audit in Action (YouTube Short)](https://youtube.com/shorts/E04E_xEnZP0)
 
-## Tools
+- **Zero-install Remote MCP (`https://api.shipbastion.com/mcp`):** Streamable HTTP endpoint — connect in 1 click with no Node install or API key.
+- **Zero-dependency Local Stdio + CLI:** One `npx` command, Node 18+, nothing to compile, with local passive fallback if rate-limited.
+- **Read-only & non-intrusive:** Only inspects public HTTP responses, DNS records, RDAP, and public bundles; refuses private/localhost addresses.
 
-| Tool | What it does | Network |
-|---|---|---|
-| `vibeshield_scan_url(url)` | Live security scan with 100+ checks: security headers, TLS, SPF/DMARC, subdomain takeover, API keys leaked in JS bundles, exposed source maps, `.env` and `.git`, Supabase and Firebase misconfigurations. Returns a grade, a score and findings sorted by severity. | shipbastion.com |
-| `citeready_brand_visibility(brand, category, competitor?, domain?)` | Measures how often LLMs are likely to cite a brand by checking the sources they draw on (Wikidata, Wikipedia, GitHub, Hacker News, Reddit), with an optional head-to-head against a competitor. | cite.shipbastion.com |
-| `generate_security_headers(framework, reportOnly?)` | Ready-to-paste CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy and COOP config for `nextjs`, `vercel`, `cloudflare` (also Netlify), `nginx`, `caddy` or `express`. | offline |
-| `generate_llms_txt(siteName, url, description, keyPages?)` | A [`/llms.txt`](https://llmstxt.org) file that follows the spec, plus a `robots.txt` snippet that allows GPTBot, ClaudeBot and PerplexityBot. | offline |
-| `check_trust_badge(domain)` | The live **Verified by ShipBastion** SVG badge, trust-page URL, and Markdown/HTML snippets to embed them. | shipbastion.com |
+---
 
-## Install
+## One-Click Remote MCP Install (`https://api.shipbastion.com/mcp`)
+
+Use the hosted Streamable HTTP endpoint for instant setup across all 4 ShipBastion pillars (**Security / VibeShield**, **Email DNS / InboxShield**, **AI Search / CiteReady**, and **Brand / BrandShield**):
+
+### Cursor (One-Click)
+
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=shipbastion&config=eyJ1cmwiOiJodHRwczovL2FwaS5zaGlwYmFzdGlvbi5jb20vbWNwIn0=)
+
+Or add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project):
+
+```json
+{
+  "mcpServers": {
+    "shipbastion": {
+      "url": "https://api.shipbastion.com/mcp"
+    }
+  }
+}
+```
 
 ### Claude Code
 
 ```bash
-claude mcp add shipbastion -- npx -y github:zColdWater/shipbastion-mcp
-# add it to every project:
-claude mcp add --scope user shipbastion -- npx -y github:zColdWater/shipbastion-mcp
-```
-
-### Cursor
-
-[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=shipbastion&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInNoaXBiYXN0aW9uLW1jcCJdfQ==)
-
-Or add this to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project):
-
-```json
-{
-  "mcpServers": {
-    "shipbastion": {
-      "command": "npx",
-      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
-    }
-  }
-}
+claude mcp add --transport http shipbastion https://api.shipbastion.com/mcp
+# Or add globally for every project:
+claude mcp add --scope user --transport http shipbastion https://api.shipbastion.com/mcp
 ```
 
 ### Claude Desktop
 
-Open **Settings → Developer → Edit Config** (`claude_desktop_config.json`), add the entry below, then restart Claude Desktop:
+Open **Settings → Connectors → Add custom connector** and enter:
+
+- **Name:** `ShipBastion`
+- **Remote MCP server URL:** `https://api.shipbastion.com/mcp`
+
+*(Or use the local stdio config below in `claude_desktop_config.json`.)*
+
+### Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json` (or **Windsurf Settings → Cascade → MCP Servers → View raw config**):
 
 ```json
 {
   "mcpServers": {
     "shipbastion": {
-      "command": "npx",
-      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
+      "serverUrl": "https://api.shipbastion.com/mcp"
     }
   }
 }
 ```
 
-### Windsurf
+### VS Code (Copilot Agent Mode)
 
-Add this to `~/.codeium/windsurf/mcp_config.json`, or use **Windsurf Settings → Cascade → MCP Servers → View raw config**:
-
-```json
-{
-  "mcpServers": {
-    "shipbastion": {
-      "command": "npx",
-      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
-    }
-  }
-}
+```bash
+code --add-mcp '{"name":"shipbastion","type":"http","url":"https://api.shipbastion.com/mcp"}'
 ```
 
 ### Antigravity
 
-In the Agent panel open **⋯ → MCP Servers → Manage MCP Servers → View raw config** and add the same `mcpServers.shipbastion` entry shown above.
+In the Agent panel open **⋯ → MCP Servers → Manage MCP Servers → View raw config** and add:
 
-### VS Code (Copilot agent mode)
-
-```bash
-code --add-mcp '{"name":"shipbastion","command":"npx","args":["-y","github:zColdWater/shipbastion-mcp"]}'
+```json
+{
+  "mcpServers": {
+    "shipbastion": {
+      "serverUrl": "https://api.shipbastion.com/mcp"
+    }
+  }
+}
 ```
 
-## Prompts to try
+---
 
-- "Scan https://myapp.com for security issues before I launch."
-- "Generate production security headers for my Next.js app and add them to next.config."
-- "How visible is Supabase to AI search compared to Firebase?"
-- "Write an llms.txt for my site with the docs, pricing and blog pages."
-- "Give me a Verified by ShipBastion badge for myapp.com for my README."
+## Local Stdio Install (Zero Dependencies + Offline Generators)
 
-## CLI
+If you also want the offline `generate_security_headers` and `generate_llms_txt` tools or local CLI execution:
 
-The same package works as a CLI. Exit codes are `0` for pass and `1` for fail or error, so you can drop it into a pre-deploy hook.
+### Cursor (Local Stdio One-Click)
+
+[![Install Local Stdio in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=shipbastion-local&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1Yjp6Q29sZFdhdGVyL3NoaXBiYXN0aW9uLW1jcCJdfQ==)
+
+### Claude Code (Local Stdio)
 
 ```bash
-npx shipbastion-mcp scan https://myapp.com                # exits 1 on any critical/high finding
-npx shipbastion-mcp scan https://myapp.com --fail-under 80 # exits 1 if score < 80
-npx shipbastion-mcp geo Supabase database Firebase
-npx shipbastion-mcp headers nextjs > next.config.mjs
-npx shipbastion-mcp llms-txt "Acme" https://acme.dev "Acme builds rockets" \
+claude mcp add shipbastion-local -- npx -y github:zColdWater/shipbastion-mcp
+```
+
+### Cursor / Claude Desktop / Windsurf JSON (Local Stdio)
+
+```json
+{
+  "mcpServers": {
+    "shipbastion": {
+      "command": "npx",
+      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
+    }
+  }
+}
+```
+
+---
+
+## Tools
+
+### Remote Streamable HTTP (`https://api.shipbastion.com/mcp`) — 4-Pillar Live Scanner
+
+| Tool | What it audits |
+|---|---|
+| `audit_web_app_security(url)` | **VibeShield 6-phase scanner:** TLS & dangling CNAME takeover, leaked API keys in client JS bundles (`NEXT_PUBLIC_`, `VITE_`, Stripe, OpenAI, Supabase `service_role`), exposed `.js.map` source maps / `.env` / `.git`, 10 Mozilla Observatory headers + CSP AST, read-only Supabase RLS & Firebase rule probes, and framework CVEs. |
+| `audit_email_deliverability(domain)` | **InboxShield:** MX servers, recursive SPF 10-lookup ceiling (`PermError`), 18+ ESP DKIM selectors, DMARC policy enforcement (`p=none` vs `p=reject`), MTA-STS/BIMI, and DNSBL blocklists. |
+| `audit_ai_search_visibility(url)` | **CiteReady:** `/llms.txt` availability (catching SPA HTML soft-404s), `robots.txt` access for `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, and Schema.org JSON-LD entity validation. |
+| `check_brand_availability(name, tlds?)` | **BrandShield:** Live RDAP/DNS domain availability, developer handle availability (GitHub, npm, PyPI, Bluesky), and live USPTO trademark conflict screening. |
+| `full_launch_readiness_audit(domain)` | Combined multi-pillar launch readiness score, letter grade, and prioritized remediation checklist for one domain. |
+
+### Local Stdio (`npx -y github:zColdWater/shipbastion-mcp`)
+
+| Tool | What it does | Network |
+|---|---|---|
+| `vibeshield_scan_url(url)` | Live 100+ check security scan (headers, TLS, SPF/DMARC, subdomain takeover, JS bundle secret leaks, exposed source maps, `.env`/`.git`, Supabase/Firebase misconfigs) with automatic local passive fallback. | shipbastion.com |
+| `citeready_brand_visibility(brand, category, competitor?, domain?)` | Measures LLM citation readiness across Wikidata, Wikipedia, GitHub, Hacker News, and Reddit, with optional competitor head-to-head. | cite.shipbastion.com |
+| `generate_security_headers(framework, reportOnly?)` | Copy-paste CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and COOP config for `nextjs`, `vercel`, `cloudflare`, `nginx`, `caddy`, or `express`. | offline |
+| `generate_llms_txt(siteName, url, description, keyPages?)` | Generates a spec-compliant [`/llms.txt`](https://llmstxt.org) plus a `robots.txt` snippet allowing AI search crawlers. | offline |
+| `check_trust_badge(domain)` | Returns the live **Verified by ShipBastion** SVG badge, trust-page URL, and Markdown/HTML embed snippets. | shipbastion.com |
+
+---
+
+## Prompts to Try
+
+- *"Audit https://myapp.com for leaked JS secrets, exposed source maps, Supabase RLS issues, and missing security headers before launch."*
+- *"Check SPF, DKIM, and DMARC enforcement for myapp.com so Resend/Postmark emails don't hit spam."*
+- *"Verify whether myapp.com has a valid `/llms.txt` and allows OAI-SearchBot and PerplexityBot."*
+- *"Generate production security headers for my Next.js app and add them to next.config."*
+- *"Give me a Verified by ShipBastion badge for myapp.com for my README."*
+
+---
+
+## CLI Usage & Pre-Deploy Gate
+
+The local package doubles as a CI/pre-deploy CLI (exit code `0` = pass, `1` = fail):
+
+```bash
+npx -y github:zColdWater/shipbastion-mcp scan https://myapp.com
+npx -y github:zColdWater/shipbastion-mcp scan https://myapp.com --fail-under 80
+npx -y github:zColdWater/shipbastion-mcp geo Supabase database Firebase
+npx -y github:zColdWater/shipbastion-mcp headers nextjs > next.config.mjs
+npx -y github:zColdWater/shipbastion-mcp llms-txt "Acme" https://acme.dev "Acme builds rockets" \
     --section Docs --page "API|/docs/api|REST reference" --out public/llms.txt
-npx shipbastion-mcp badge myapp.com
+npx -y github:zColdWater/shipbastion-mcp badge myapp.com
 ```
 
 Add `--json` to any command for machine-readable output.
 
-**Example: `scan`** (live output)
+### GitHub Actions CI/CD Gate
 
-```
-VibeShield example.com  Grade C  76/100  live · 109 checks
-Baseline safe with hardening opportunities: Zero leaked secrets across 0 full JS bundle(s) (1 KB) and 28 sensitive endpoint probes, but 1 hardening gap(s) (CSP/HSTS/headers) keep the score at 76/100.
+For automated PR gates and GitHub Job Summaries in 5 lines of YAML, use the official GitHub Action: **[zColdWater/shipbastion-action](https://github.com/zColdWater/shipbastion-action)**.
 
-  TLS      ✔ TLSv1.3 · 86d left
-  Headers  1/10 · missing Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, ...
-  Email    SPF ✔  DMARC ✔ p=reject
-  Secrets  0 leaked   Source maps 0
-
-  MEDIUM   9 of 10 Mozilla Observatory security headers/policies missing
-
-✔ PASS — no critical/high findings
+```yaml
+- name: ShipBastion Launch Audit
+  uses: zColdWater/shipbastion-action@v1
+  with:
+    url: https://yourapp.com
+    fail-below-grade: C
 ```
 
-**Example: `geo`** (live output)
+---
 
-```
-CiteReady Supabase (database)  Grade B  82/100
-
-  ✔ wikidata           100
-  ✔ wikipedia          33
-  ✔ github             100
-  ✔ hackerNews         100
-  ✘ reddit             n/a  Reddit public rate-limit fallback (excluded from denominator)
-
-  vs Firebase: 98/100 (A+) → leader Firebase (Δ -16)
-
-  HIGH   Wikipedia Citations & Category Mentions
-         Publish original benchmark data studies & open-source specs that industry editors naturally cite.
-```
-
-### Pre-deploy git hook
-
-```bash
-# .git/hooks/pre-push
-npx -y github:zColdWater/shipbastion-mcp scan https://staging.myapp.com --fail-under 80 || {
-  echo "Security gate failed. Fix the findings above before pushing."; exit 1; }
-```
-
-For CI, use the GitHub Action: **[zColdWater/vibeshield-action](https://github.com/zColdWater/vibeshield-action)**.
-
-## Configuration
-
-Everything is optional.
+## Configuration (Local Stdio / CLI)
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `SHIPBASTION_TIMEOUT_MS` | `45000` | Timeout for live API calls |
-| `SHIPBASTION_OFFLINE` | unset | `true` = always use the local passive scan |
-| `NO_COLOR` | unset | Turn off colored CLI output |
+| `SHIPBASTION_TIMEOUT_MS` | `45000` | Timeout for live API calls (ms) |
+| `SHIPBASTION_OFFLINE` | unset | Set `true` to always run the local passive scan |
+| `NO_COLOR` | unset | Disable colored CLI output |
 
-## Go further
+## Ecosystem & Reference Guides
 
-- **[VibeShield Pro Cursor Auto-Fix Pack ($9)](https://shipbastion.com/checkout/vibeshield-pro)**: unlocks the fix details on locked findings plus a fix prompt for your site that you paste into Cursor.
-- **[VibeShield 24/7 Continuous Monitor ($19/mo)](https://shipbastion.com/checkout/vibeshield-monitor)**: rescans on a schedule and alerts Slack or Discord when your grade drops.
-- **[CiteReady](https://cite.shipbastion.com)**: a full audit of your AI-search (GEO) visibility with a plan to close the gaps.
+- **Free Web Scanner:** [https://shipbastion.com](https://shipbastion.com)
+- **Official GitHub Action:** [zColdWater/shipbastion-action](https://github.com/zColdWater/shipbastion-action)
+- **2026 Security, Email DNS & GEO Engineering Guides:** [zColdWater/launch-audit-reports](https://github.com/zColdWater/launch-audit-reports) ([Live Hub](https://zcoldwater.github.io/launch-audit-reports/))
+- **60-Second Video Walkthrough:** [https://youtube.com/shorts/E04E_xEnZP0](https://youtube.com/shorts/E04E_xEnZP0)
 
-## Privacy & safety
+## Privacy & Safety
 
-- There is no telemetry. The only network calls are the ones listed in the Tools table, plus a passive fetch of the target URL when the scan falls back to local mode.
-- URLs you scan are sent to the ShipBastion API to run the scan.
-- Private, loopback and link-local addresses are rejected, and every redirect is checked again in local mode.
+- Zero telemetry. Network calls are strictly limited to the audited public URL/domain and ShipBastion's public API endpoints.
+- Private, loopback, and link-local IP addresses are rejected (including across HTTP redirects).
+- Only audit domains and URLs you own or are authorized to assess.
 
 ## Development
 
 ```bash
-npm test     # node --test test/e2e.test.mjs (live, hits shipbastion.com)
+npm test     # node --test test/e2e.test.mjs
 ```
-
-The protocol is plain newline-delimited JSON-RPC 2.0 over stdio, implemented in `src/mcp-server.mjs` in about 300 lines. It handles `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`, `notifications/cancelled` and batching.
 
 ## License
 

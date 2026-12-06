@@ -31,7 +31,7 @@ export const LINKS = {
   cite: "https://cite.shipbastion.com",
   pro: "https://shipbastion.com/checkout/vibeshield-pro",
   monitor: "https://shipbastion.com/checkout/vibeshield-monitor",
-  action: "https://github.com/zColdWater/vibeshield-action",
+  action: "https://github.com/zColdWater/shipbastion-action",
 };
 
 export const withDomain = (url, domain) =>
@@ -152,7 +152,7 @@ export async function scanUrl(input) {
     }
   }
 
-  const report = live ? fromLiveScan(live) : await localPassiveScan(u, fallbackReason);
+  const report = live ? fromLiveScan(live, u) : await localPassiveScan(u, fallbackReason);
   report.emailAuth = await emailAuthP;
   if (report.emailAuth) addEmailAuthFindings(report);
   report.upgrade = {
@@ -165,29 +165,30 @@ export async function scanUrl(input) {
 
 const SEVERITIES = ["critical", "high", "medium", "low", "info"];
 
-function fromLiveScan(j) {
+function fromLiveScan(j, u) {
   const a = j.assessment || {};
+  const hostname = j.hostname || j.domain || j.target || u?.hostname || "unknown";
   const findings = (j.findings || []).map((f) => ({
     severity: SEVERITIES.includes(f.severity) ? f.severity : "info",
     category: f.category || "General",
-    title: f.title || f.summary || "Finding",
-    detail: f.locked ? null : f.summary || f.detail || null,
-    remediation: f.locked ? null : f.remediation || null,
+    title: f.title || f.titleEn || f.summary || (f.locked ? `${f.category || "Security"} finding` : "Finding"),
+    detail: f.locked ? null : f.summary || f.noteEn || f.detail || null,
+    remediation: f.locked ? null : f.remediation || f.fix || null,
     locked: Boolean(f.locked),
   }));
   const checks = j.headers?.checks || [];
   return {
     source: "live",
-    engine: `ShipBastion VibeShield ${j.engineVersion || ""}`.trim(),
-    url: j.url,
-    hostname: j.hostname,
-    checkedAt: j.checkedAt,
-    score: a.score ?? null,
+    engine: `ShipBastion VibeShield ${j.engineVersion || "v10"}`.trim(),
+    url: j.url || u?.href || `https://${hostname}`,
+    hostname,
+    checkedAt: j.checkedAt || j.scannedAt || new Date().toISOString(),
+    score: a.score ?? j.score ?? null,
     projectedScore: a.projectedScore ?? null,
-    grade: a.grade ?? null,
+    grade: a.grade ?? j.grade ?? null,
     status: a.status ?? null,
-    summary: a.executiveSummary || null,
-    checksExecuted: j.checksExecuted ?? null,
+    summary: a.executiveSummary || j.cursorAutoFixPrompt?.preview || null,
+    checksExecuted: j.checksExecuted ?? j.total ?? findings.length,
     stack: j.stack || [],
     tls: j.tls
       ? { ok: j.tls.ok, protocol: j.tls.protocol, issuer: j.tls.issuer, daysRemaining: j.tls.daysRemaining, expired: j.tls.expired }
@@ -204,10 +205,10 @@ function fromLiveScan(j) {
       subdomainTakeover: Boolean(j.takeover?.vulnerable),
     },
     findings,
-    lockedFindingsCount: j.lockedFindingsCount ?? findings.filter((f) => f.locked).length,
+    lockedFindingsCount: j.lockedFindingsCount ?? j.hidden ?? findings.filter((f) => f.locked).length,
     severityCounts: countSeverities(findings),
-    trustPageUrl: j.trustPageUrl || `${API_BASE}/trust/${encodeURIComponent(j.hostname)}`,
-    badgeUrl: j.trustBadgeUrl || `${API_BASE}/badge/trust/${encodeURIComponent(j.hostname)}.svg`,
+    trustPageUrl: j.trustPageUrl || `${API_BASE}/trust/${encodeURIComponent(hostname)}`,
+    badgeUrl: j.trustBadgeUrl || `${API_BASE}/badge/trust/${encodeURIComponent(hostname)}.svg`,
     fallbackReason: null,
   };
 }

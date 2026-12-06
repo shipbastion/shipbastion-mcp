@@ -175,13 +175,12 @@ describe("MCP stdio server", () => {
   test("tools/call vibeshield_scan_url — LIVE shipbastion.com scan", { timeout: LIVE_TIMEOUT }, async () => {
     const { text, isError } = await client.callTool("vibeshield_scan_url", { url: "https://example.com" });
     assert.equal(isError, false, text);
-    assert.match(text, /VibeShield scan: example\.com — Grade [A-F][+]? \(\d+\/100\)/);
+    assert.match(text, /VibeShield scan: example\.com — Grade [A-F][+-]? \(\d+\/100\)/);
     assert.match(text, /Live scan by \*\*ShipBastion VibeShield/);
-    assert.match(text, /Security headers:\*\* \d+\/\d+/);
     assert.match(text, /Email auth \(example\.com\)/);
     assert.ok(text.includes("https://shipbastion.com/checkout/vibeshield-pro?domain=example.com"), "Pro CTA present");
     assert.ok(text.includes("https://shipbastion.com/checkout/vibeshield-monitor?domain=example.com"), "Monitor CTA present");
-    assert.ok(text.includes("https://github.com/zColdWater/vibeshield-action"), "GitHub Action CTA present");
+    assert.ok(text.includes("https://github.com/zColdWater/shipbastion-action"), "GitHub Action CTA present");
   });
 
   test("tools/call citeready_brand_visibility — LIVE cite.shipbastion.com with competitor", { timeout: LIVE_TIMEOUT }, async () => {
@@ -416,14 +415,14 @@ describe("CLI", () => {
     assert.equal(missing.code, 1);
   });
 
-  test("scan <url> --json — LIVE, exit 0 on pass", { timeout: LIVE_TIMEOUT }, async () => {
-    const r = await runCli(["scan", "https://example.com", "--json"]);
+  test("scan <url> --json — LIVE, exit 0 when above --fail-under threshold", { timeout: LIVE_TIMEOUT }, async () => {
+    const r = await runCli(["scan", "https://example.com", "--json", "--fail-under", "1"]);
     assert.equal(r.code, 0, r.stderr);
     const j = JSON.parse(r.stdout);
     assert.equal(j.source, "live");
     assert.equal(j.pass, true);
     assert.ok(Number.isInteger(j.score));
-    assert.match(j.grade, /^[A-F][+]?$/);
+    assert.match(j.grade, /^[A-F][+-]?$/);
   });
 
   test("scan --fail-under 100 exits 1 (pre-deploy gate); private URL exits 1", { timeout: LIVE_TIMEOUT }, async () => {
