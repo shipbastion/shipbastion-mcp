@@ -2,7 +2,7 @@
   "name": "shipbastion-mcp",
   "version": "1.1.0",
   "description": "Zero-dependency MCP server & CLI (plus remote Streamable HTTP at https://api.shipbastion.com/mcp): 4-pillar pre-launch security (JS secrets, SourceMaps, Supabase RLS, CSP), SPF/DKIM/DMARC email DNS & AI search GEO / llms.txt audits.",
-  "mcpName": "io.github.zColdWater/shipbastion-mcp",
+  "mcpName": "io.github.shipbastion/shipbastion-mcp",
   "type": "module",
   "bin": {
     "shipbastion-mcp": "bin/shipbastion-mcp.mjs"
@@ -47,10 +47,10 @@
   "homepage": "https://shipbastion.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zColdWater/shipbastion-mcp.git"
+    "url": "git+https://github.com/shipbastion/shipbastion-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/zColdWater/shipbastion-mcp/issues"
+    "url": "https://github.com/shipbastion/shipbastion-mcp/issues"
   },
   "author": "ShipBastion (https://shipbastion.com)",
   "license": "MIT"

@@ -104,7 +104,7 @@ If you also want the offline `generate_security_headers` and `generate_llms_txt`
 ### Claude Code (Local Stdio)
 
 ```bash
-claude mcp add shipbastion-local -- npx -y github:zColdWater/shipbastion-mcp
+claude mcp add shipbastion-local -- npx -y github:shipbastion/shipbastion-mcp
 ```
 
 ### Cursor / Claude Desktop / Windsurf JSON (Local Stdio)
@@ -114,7 +114,7 @@ claude mcp add shipbastion-local -- npx -y github:zColdWater/shipbastion-mcp
   "mcpServers": {
     "shipbastion": {
       "command": "npx",
-      "args": ["-y", "github:zColdWater/shipbastion-mcp"]
+      "args": ["-y", "github:shipbastion/shipbastion-mcp"]
     }
   }
 }
@@ -134,7 +134,7 @@ claude mcp add shipbastion-local -- npx -y github:zColdWater/shipbastion-mcp
 | `check_brand_availability(name, tlds?)` | **BrandShield:** Live RDAP/DNS domain availability, developer handle availability (GitHub, npm, PyPI, Bluesky), and live USPTO trademark conflict screening. |
 | `full_launch_readiness_audit(domain)` | Combined multi-pillar launch readiness score, letter grade, and prioritized remediation checklist for one domain. |
 
-### Local Stdio (`npx -y github:zColdWater/shipbastion-mcp`)
+### Local Stdio (`npx -y github:shipbastion/shipbastion-mcp`)
 
 | Tool | What it does | Network |
 |---|---|---|
@@ -161,24 +161,24 @@ claude mcp add shipbastion-local -- npx -y github:zColdWater/shipbastion-mcp
 The local package doubles as a CI/pre-deploy CLI (exit code `0` = pass, `1` = fail):
 
 ```bash
-npx -y github:zColdWater/shipbastion-mcp scan https://myapp.com
-npx -y github:zColdWater/shipbastion-mcp scan https://myapp.com --fail-under 80
-npx -y github:zColdWater/shipbastion-mcp geo Supabase database Firebase
-npx -y github:zColdWater/shipbastion-mcp headers nextjs > next.config.mjs
-npx -y github:zColdWater/shipbastion-mcp llms-txt "Acme" https://acme.dev "Acme builds rockets" \
+npx -y github:shipbastion/shipbastion-mcp scan https://myapp.com
+npx -y github:shipbastion/shipbastion-mcp scan https://myapp.com --fail-under 80
+npx -y github:shipbastion/shipbastion-mcp geo Supabase database Firebase
+npx -y github:shipbastion/shipbastion-mcp headers nextjs > next.config.mjs
+npx -y github:shipbastion/shipbastion-mcp llms-txt "Acme" https://acme.dev "Acme builds rockets" \
     --section Docs --page "API|/docs/api|REST reference" --out public/llms.txt
-npx -y github:zColdWater/shipbastion-mcp badge myapp.com
+npx -y github:shipbastion/shipbastion-mcp badge myapp.com
 ```
 
 Add `--json` to any command for machine-readable output.
 
 ### GitHub Actions CI/CD Gate
 
-For automated PR gates and GitHub Job Summaries in 5 lines of YAML, use the official GitHub Action: **[zColdWater/shipbastion-action](https://github.com/zColdWater/shipbastion-action)**.
+For automated PR gates and GitHub Job Summaries in 5 lines of YAML, use the official GitHub Action: **[shipbastion/shipbastion-action](https://github.com/shipbastion/shipbastion-action)**.
 
 ```yaml
 - name: ShipBastion Launch Audit
-  uses: zColdWater/shipbastion-action@v1
+  uses: shipbastion/shipbastion-action@v1
   with:
     url: https://yourapp.com
     fail-below-grade: C
@@ -197,7 +197,7 @@ For automated PR gates and GitHub Job Summaries in 5 lines of YAML, use the offi
 ## Ecosystem & Reference Guides
 
 - **Free Web Scanner:** [https://shipbastion.com](https://shipbastion.com)
-- **Official GitHub Action:** [zColdWater/shipbastion-action](https://github.com/zColdWater/shipbastion-action)
+- **Official GitHub Action:** [shipbastion/shipbastion-action](https://github.com/shipbastion/shipbastion-action)
 - **2026 Security, Email DNS & GEO Engineering Guides:** [zColdWater/launch-audit-reports](https://github.com/zColdWater/launch-audit-reports) ([Live Hub](https://zcoldwater.github.io/launch-audit-reports/))
 - **60-Second Video Walkthrough:** [https://youtube.com/shorts/E04E_xEnZP0](https://youtube.com/shorts/E04E_xEnZP0)
 
