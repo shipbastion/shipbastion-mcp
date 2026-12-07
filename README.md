@@ -3,6 +3,7 @@
 > **ShipBastion — Passive pre-launch security, Supabase RLS, DMARC & AI search (`llms.txt`) audit for indie SaaS & AI-built apps.**  
 > Official MCP server & CLI for Cursor, Claude Code, Claude Desktop, Windsurf, VS Code, and Antigravity · Native **8-language support**: `EN · FR · ES · PT · 日本語 · 한국어 · 繁體中文 · 简体中文`
 
+[![zColdWater/mcp-launch-audit MCP server](https://glama.ai/mcp/servers/zColdWater/mcp-launch-audit/badges/score.svg)](https://glama.ai/mcp/servers/zColdWater/mcp-launch-audit)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-api.shipbastion.com%2Fmcp-7c3aed?logo=modelcontextprotocol&logoColor=white)](https://api.shipbastion.com/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](https://nodejs.org)
